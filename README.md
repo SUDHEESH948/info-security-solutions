@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Info Security Solutions
 
-## Getting Started
+The Next.js App Router builds a single static page. Upload the contents of `out/` to the root of a static host. No application server, enquiry endpoint, database or API keys are needed.
 
-First, run the development server:
+## Local workflow
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Install dependencies with `npm ci --legacy-peer-deps`.
+- Run `npm run dev` for development.
+- Run `npm run build` to regenerate the export.
+- Run `npm test` after building. The Playwright smoke test uses the Windows Chrome executable in test.cjs, intercepts local requests from out and blocks external traffic. Screenshots go to test-results.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Content before launch
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `src/lib/content.ts`. Confirm the inherited address, email, domain and sales/support lines with the business. The office and WhatsApp links use the supplied numbers. Add confirmed hours when available. Update the map embed if the address changes. The contact form opens a draft in WhatsApp for the visitor to review and send.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The logo is from public/logo/logo.png. The site uses a smaller WebP copy. The two infosec images came from the previous site. Only the apartment photo has an identifiable project. Confirm permission and Instagram provenance before publishing. Add further authorized photos to public and the projects and social arrays. Generated visuals illustrate environments, devices, installation stages and lighting. They do not document customer work or exact models. Supply model sheets before publishing model-specific specifications.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Optional published Unicorn Studio identifiers are listed in .env.example. Rebuild after changing them. Empty IDs use local animation and WebGL fallbacks. The page includes outbound map, Instagram, telephone, email and WhatsApp links. The embedded map requires internet access.
