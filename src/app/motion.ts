@@ -14,11 +14,11 @@ export function stages(set: (i: number) => void) {
 }
 export function setup() {
   const ctx = gsap.context(() => {
-    gsap.to(".hero", {
-      clipPath: "circle(0% at 69% 46%)",
+    gsap.to(".hero-house", {
+      yPercent: 10,
       scrollTrigger: {
         trigger: ".hero",
-        start: "55% top",
+        start: "top top",
         end: "bottom top",
         scrub: true,
       },

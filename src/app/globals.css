@@ -1171,3 +1171,135 @@ footer .toolbar {
     animation: none !important;
   }
 }
+
+/* Home hero: layered daylight scene */
+header:not(.solid) { color: #08264b; background: #d9effb66; border-color: #ffffffa6; }
+header nav a:hover { color: #e77300; }
+.hero { color: #08264b; background: #b7e2fb; clip-path: none; }
+.hero-house { position: absolute; inset: -6% 0; z-index: -3; }
+.hero-house img { object-fit: cover; object-position: center; }
+.hero:before { background: linear-gradient(90deg, #c7eaffed 0%, #c7eaffbd 35%, #c7eaff16 70%), linear-gradient(0deg, #a4d9fa99, transparent 25%); }
+.hero-camera-entry { position: absolute; z-index: -1; width: min(49vw, 760px); aspect-ratio: 1.12; right: 1%; top: 15%; animation: camera-enter 1.25s ease-out both; pointer-events: none; }
+.hero-camera { position: absolute; inset: 0; transform-origin: 52% 16%; animation: camera-pan 12s ease-in-out 1.25s infinite alternate; }
+.hero-camera img { object-fit: contain; filter: drop-shadow(0 22px 28px #1a558044); }
+.lens-glint { position: absolute; left: 45%; top: 62%; width: 38%; height: 30%; border-radius: 50%; overflow: hidden; }
+.lens-glint:after { content: ''; position: absolute; inset: -80%; background: linear-gradient(110deg, transparent 45%, #d8f8ff70 49%, transparent 53%); transform: translateX(-65%); animation: lens-glint 7s ease-in-out 2s infinite; }
+.intro { max-width: 55%; }
+.intro > p:not(.tag) { color: #123657; }
+.hero h1 b { animation: none; }
+.hero .intro { animation: hero-copy 1s ease-out both; }
+.hero .actions { animation: none; }
+.hero .baseline { border-color: #ffffffa8; }
+.hero a:not(.btn):hover { color: #b35400; }
+@keyframes hero-copy { from { opacity: 0; transform: translateX(-25px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes camera-enter { from { opacity: 0; transform: translateX(45px) scale(.96); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes camera-pan { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
+@keyframes lens-glint { 0%, 20% { transform: translateX(-65%); } 60%, 100% { transform: translateX(65%); } }
+@media (max-width: 1020px) {
+  .hero:before { background: linear-gradient(90deg, #c7eafff2 0%, #c7eaffb5 45%, #c7eaff26 100%); }
+  header nav.open { color: #08264b; }
+  .hero-camera-entry { width: 51vw; top: 22%; right: -3%; }
+}
+@media (max-width: 760px) {
+  .hero { min-height: max(800px, 100svh); align-items: flex-end; padding: 340px var(--g) 85px; }
+  .hero-house { inset: 0; }
+  .hero-house img { object-position: 64% center; }
+  .hero:before { background: linear-gradient(0deg, #c9eaff 3%, #c9eaffeb 42%, #c9eaff1a 78%); }
+  .hero-camera-entry { width: min(70vw, 400px); top: 105px; right: -2%; }
+  .intro { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .intro, .hero-camera-entry, .hero-camera, .lens-glint:after { animation: none; }
+  .hero-house { transform: none !important; }
+}
+
+
+/* Homepage hero */
+header { color: #06254a; background: #d5effb73; border-color: #ffffff99; }
+header nav a:hover { color: #e77500; }
+.hero { color: #06254a; background: linear-gradient(135deg, #b6e4fb, #e8f6ff 50%, #8dcdf4); clip-path: none; }
+.hero-house { position: absolute; inset: -6% 0; z-index: -3; opacity: .7; }
+.hero-house img { object-position: center; }
+.hero:before { z-index: -2; background: linear-gradient(90deg, #d5effcf7 0%, #d5effce8 25%, #d5effc6e 55%, #b9e4f42b 100%), linear-gradient(0deg, #b7e2f6a8, transparent 35%); }
+.hero-camera-entry { position: absolute; z-index: -1; width: min(53vw, 800px); aspect-ratio: 1.08; right: -1%; top: 16%; animation: camera-entry 1.25s cubic-bezier(.2,.7,.2,1) both; pointer-events: none; }
+.hero-camera { position: absolute; inset: 0; transform-origin: 70% 22%; animation: camera-pan 12s ease-in-out 1.3s infinite alternate; }
+.hero-camera img { object-fit: contain; filter: drop-shadow(0 22px 30px #28577438); }
+.lens-glint { position: absolute; left: 21%; top: 59%; width: 38%; height: 31%; border-radius: 50%; overflow: hidden; transform: rotate(-15deg); pointer-events: none; }
+.lens-glint:after { content: ''; position: absolute; inset: -40%; background: linear-gradient(110deg, transparent 40%, #ffffff55 49%, transparent 55%); transform: translateX(-80%); animation: lens-glint 7s ease-in-out 2s infinite; }
+.hero .intro { position: relative; max-width: 56%; }
+.hero h1 b { animation: none; }
+.hero .tag, .hero h1, .hero .intro > p:not(.tag) { animation: hero-copy .9s ease-out both; }
+.hero h1 { animation-delay: .12s; }
+.hero .intro > p:not(.tag) { color: #09284b; max-width: 520px; animation-delay: .25s; }
+.hero .actions { animation: hero-copy .9s .38s ease-out both; }
+.hero a:not(.btn):hover { color: #d86d00; }
+.hero .baseline { border-color: #ffffffae; }
+@keyframes hero-copy { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes camera-entry { from { opacity: 0; transform: translateX(60px) scale(.94); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes camera-pan { from { transform: rotate(-1deg); } to { transform: rotate(1.5deg); } }
+@keyframes lens-glint { 0%, 30% { transform: translateX(-80%); opacity: 0; } 45% { opacity: .7; } 65%, 100% { transform: translateX(80%); opacity: 0; } }
+@media (max-width: 1020px) {
+  .hero:before { background: linear-gradient(90deg, #d5effcf5, #d5effca8 55%, #d5effc33); }
+  .hero-camera-entry { width: 53vw; top: 25%; }
+  .hero .intro { max-width: 60%; }
+}
+@media (max-width: 760px) {
+  .hero { min-height: 860px; align-items: flex-end; padding: 390px var(--g) 72px; }
+  .hero-house { inset: 0; opacity: .65; }
+  .hero-house img { object-position: 68% center; }
+  .hero:before { background: linear-gradient(0deg, #d8f0fc 4%, #d8f0fce8 48%, #d8f0fc22 100%); }
+  .hero-camera-entry { width: min(78vw, 430px); top: 95px; right: -3%; }
+  .hero .intro { max-width: 100%; }
+  .hero .intro > p:not(.tag) { max-width: 440px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-house, .hero-camera-entry, .hero-camera { transform: none !important; }
+}
+
+/* Smaller camera and a quiet view appearing in its lens. */
+.hero-camera-entry { width: min(37vw, 560px); right: 2%; top: 17%; }
+.lens-vision { position: absolute; left: 26%; top: 66%; width: 23%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid #e7faffb3; box-shadow: 0 0 20px #b6eaff80, inset 0 0 16px #d7f5ff; opacity: .55; animation: vision-breathe 8s ease-in-out infinite; }
+.lens-vision img { object-fit: cover; object-position: 75% center; filter: saturate(.8); }
+@keyframes vision-breathe { 0%, 100% { opacity: .2; transform: scale(.8); } 50% { opacity: .65; transform: scale(1); } }
+@media (max-width: 1020px) { .hero-camera-entry { width: 40vw; top: 19%; } }
+@media (max-width: 760px) { .hero-camera-entry { width: min(55vw, 290px); top: 105px; right: 3%; } }
+@media (prefers-reduced-motion: reduce) { .lens-vision { opacity: .45; } }
+
+/* A glass view projects forward from the camera lens. */
+.lens-vision {
+  left: 12%;
+  top: 62%;
+  width: 32%;
+  opacity: 1;
+  border: 2px solid #effaffd9;
+  background: #b8e2f7;
+  box-shadow: 0 8px 24px #143c5b55, inset 0 0 18px #fff, inset -10px -14px 24px #5b9cc677;
+  animation: vision-float 8s ease-in-out infinite;
+}
+.lens-vision img { opacity: .86; object-position: 76% center; }
+.lens-vision:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 27% 18%, #ffffffb8 0%, #ffffff24 18%, transparent 45%), linear-gradient(135deg, #ffffff69, transparent 42%, #e1f8ff52 76%, #ffffffa3);
+  box-shadow: inset 0 0 0 5px #ffffff55, inset 0 0 20px #e6faff;
+  pointer-events: none;
+}
+@keyframes vision-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .lens-vision { opacity: 1; } }
+
+/* The lens view grows from the lens, reveals the house, and recedes. */
+@media (prefers-reduced-motion: no-preference) {
+  .lens-vision { transform-origin: 90% 55%; animation: vision-emerge 9s ease-in-out infinite; }
+  .lens-vision img { animation: vision-reveal 9s ease-in-out infinite; }
+}
+@keyframes vision-emerge {
+  0%, 8%, 100% { opacity: 0; transform: scale(.12); }
+  24%, 68% { opacity: 1; transform: scale(1); }
+  85% { opacity: 0; transform: scale(.12); }
+}
+@keyframes vision-reveal {
+  0%, 15%, 85%, 100% { opacity: 0; transform: scale(1.12); }
+  32%, 65% { opacity: .86; transform: scale(1); }
+}

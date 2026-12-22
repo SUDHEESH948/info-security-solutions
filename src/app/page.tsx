@@ -9,7 +9,6 @@
 import Image from "next/image";
 import {
   company as c,
-  timing,
   nav,
   services,
   advantages,
@@ -39,18 +38,17 @@ export default function Home() {
         <section
           id="home"
           className="hero"
-          style={{ "--reveal": timing.reveal + "s" } as React.CSSProperties}
         >
-          <picture>
-            <source media="(max-width:760px)" srcSet="/mobile.webp" />
-            <Image
-              src="/hero.webp"
-              alt="Outdoor camera overlooking a villa at dusk"
-              fill
-              priority
-            />
-          </picture>
-          <UnicornScene slot="home-hero" />
+          <div className="hero-house" aria-hidden="true">
+            <Image src="/hero-house.webp" alt="" fill priority sizes="100vw" />
+          </div>
+          <div className="hero-camera-entry" aria-hidden="true">
+            <div className="hero-camera">
+              <Image src="/hero-camera.png" alt="" fill priority sizes="(max-width: 760px) 75vw, 48vw" />
+              <span className="lens-glint" />
+              <span className="lens-vision"><Image src="/hero-house.webp" alt="" fill sizes="160px" /></span>
+            </div>
+          </div>
           <div className="intro">
             <p className="tag">CCTV &amp; electronic security</p>
             <h1>
