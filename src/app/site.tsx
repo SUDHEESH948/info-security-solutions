@@ -16,6 +16,7 @@ import {
   Plus,
   Search,
   Expand,
+  Camera, Monitor, Fingerprint, DoorOpen, House, BellRing, Network, Settings, ChevronRight,
 } from "lucide-react";
 import {
   company as c,
@@ -142,83 +143,49 @@ function Chat({ name }: { name: string }) {
   );
 }
 export function Services() {
-  const [index, set] = useState(0),
-    [progress, slide] = useState(52);
-  const [name, , , before, after] = services[index];
-  const panel = (
-    <div className="sceneFrame" key={name} data-mode={index}>
-      <Photo id={before} />
-      <div
-        className="after"
-        style={
-          index === 7 ? { clipPath: "inset(0 0 0 " + progress + "%)" } : {}
-        }
-      >
-        <Photo id={after} alt={name} />
-      </div>
-      <UnicornScene slot="services-hero" />
-      {index === 7 && (
-        <>
-          <input
-            aria-label="Compare service stages"
-            type="range"
-            value={progress}
-            onChange={(e) => slide(+e.target.value)}
-          />
-          <small>Inspection / Testing · Illustration</small>
-        </>
-      )}
-      <strong>0{index + 1} / 08</strong>
-    </div>
-  );
+  const [index, set] = useState(0);
+  const [name, description, benefit, before, after] = services[index];
+  const icons = [Camera, Monitor, Fingerprint, DoorOpen, House, BellRing, Network, Settings];
+  const Icon = icons[index];
   useEffect(() => {
     function sync() {
-      const m = location.hash.match(/^#service-([0-7])$/);
-      if (m) set(+m[1]);
+      const match = location.hash.match(/^#service-([0-7])$/);
+      if (match) set(+match[1]);
     }
     sync();
     addEventListener("hashchange", sync);
     return () => removeEventListener("hashchange", sync);
   }, []);
   return (
-    <section className="pad dark" id="services">
-      <Heading label="Services">
-        Intelligent Solutions.
-        <br />
-        Complete Protection.
-      </Heading>
-      <div className="serviceLayout">
-        <div>
-          {services.map(([title, text, benefit], i) => (
-            <div key={title} id={"service-" + i} className="row">
-              <button aria-expanded={index === i} onClick={() => set(i)}>
-                <small>0{i + 1}</small>
-                {title}
-                <Plus />
-              </button>
-              <AnimatePresence initial={false}>
-                {index === i && (
-                  <motion.div
-                    initial={{ height: 0 }}
-                    animate={{ height: "auto" }}
-                    exit={{ height: 0 }}
-                  >
-                    {panel}
-                    <p>
-                      {text} {benefit}
-                    </p>
-                    <Chat name={name} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          ))}
+    <section className="services-section pad" id="services">
+      <div className="services-background" aria-hidden="true"><Photo id="architecture" /></div>
+      <div className="services-heading">
+        <p className="tag">Services</p>
+        <h2>Intelligent Solutions.<br />Complete Protection.</h2>
+        <p>Professional security services designed around your home, business and the spaces that matter most.</p>
+      </div>
+      <div className="services-image" aria-hidden="true" key={before + after}>
+        <Photo id={index === 0 ? after : before} />
+      </div>
+      <div className="services-content">
+        <div className="services-list" aria-label="Security services">
+          {services.map(([title], i) => {
+            const ItemIcon = icons[i];
+            return <button id={"service-" + i} key={title} type="button" aria-pressed={index === i} onClick={() => set(i)}>
+              <ItemIcon aria-hidden="true" /><span>{title}</span><ChevronRight aria-hidden="true" />
+            </button>;
+          })}
         </div>
-        {panel}
+        <div className="services-detail" aria-live="polite">
+          <div className="services-detail-heading"><Icon aria-hidden="true" /><h3>{name}</h3></div>
+          <p>{description} {benefit}</p>
+          <Chat name={name} />
+        </div>
       </div>
     </section>
   );
 }
+
 function Filters({
   items,
   value,

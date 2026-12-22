@@ -1,10 +1,13 @@
-﻿import {
+import {
   ArrowDown,
   ArrowUpRight,
   ArrowUp,
   Phone,
   MapPin,
   Mail,
+  ShieldCheck,
+  Cctv,
+  Headset,
 } from "lucide-react";
 import Image from "next/image";
 import {
@@ -43,6 +46,9 @@ export default function Home() {
             <Image src="/hero-house.webp" alt="" fill priority sizes="100vw" />
           </div>
           <div className="hero-camera-entry" aria-hidden="true">
+            <div className="camera-mount">
+              <Image src="/hero-camera.png" alt="" fill priority sizes="(max-width: 760px) 75vw, 48vw" />
+            </div>
             <div className="hero-camera">
               <Image src="/hero-camera.png" alt="" fill priority sizes="(max-width: 760px) 75vw, 48vw" />
               <span className="lens-glint" />
@@ -84,40 +90,26 @@ export default function Home() {
             <span>01 &nbsp; ━━━ &nbsp; 06</span>
           </div>
         </section>
-        <section id="about" className="pad">
-          <p className="tag">About us</p>
-          <div className="split">
-            <h2>
-              Built on Trust.
-              <br />
-              Driven by Technology.
-            </h2>
-            <div>
-              <p>
-                At Info Security Solutions, we design, install and maintain
-                surveillance, access and networking systems for homes and
-                businesses.
-              </p>
-              <p>
-                Our mission is to make security straightforward to use. We plan
-                around the way you live and work, test each connection and stay
-                available after installation.
-              </p>
-              <p>
-                Our vision is a future where every space can adapt as its
-                security needs change.
-              </p>
+        <section id="about" className="pad about-section">
+          <div className="about-split">
+            <div className="about-lead">
+              <p className="tag about-tag">About us</p>
+              <h2>Built on Trust.<br />Driven by<br />Technology.</h2>
+            </div>
+            <div className="about-copy">
+              <p>At INFO Security Solutions, we design, install and maintain CCTV security systems that protect homes, businesses and commercial spaces across Kerala.</p>
+              <p>Our mission is to make security straightforward and reliable. We plan around the way you live and work, recommend the right technology, install it professionally and keep it running with dependable support.</p>
+              <p>Our vision is a safer, smarter Kerala where every space can adapt to its security needs.</p>
+              <div className="about-pillars">
+                <div className="about-pillar"><ShieldCheck aria-hidden="true" /><span>Reliable<br />Security Systems</span></div>
+                <div className="about-pillar"><Cctv aria-hidden="true" /><span>Professional<br />Installation</span></div>
+                <div className="about-pillar"><Headset aria-hidden="true" /><span>Ongoing<br />Support</span></div>
+              </div>
             </div>
           </div>
-          <div className="expansion">
-            <Photo
-              id="architecture"
-              alt="Glass office buildings seen from below"
-            />
-            <Photo
-              id="infosec-camera"
-              alt="On site at O2zone Apartments with a network recorder"
-            />
+          <div className="about-gallery">
+            <div className="about-card"><Image src="/about-install.jpg" alt="INFO Security Solutions technician installing a CCTV camera at a Kerala home" fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
+            <div className="about-card"><Image src="/about-commercial.jpg" alt="Two bullet CCTV cameras mounted on a modern commercial glass building" fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
           </div>
         </section>
         <Services />

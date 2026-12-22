@@ -1,4 +1,4 @@
-﻿import gsap from "gsap";
+import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -46,9 +46,9 @@ export function setup() {
         }),
       );
     }
-    reveal(".expansion", { clipPath: "inset(8% 21%)" }, true);
+    reveal(".about-card", { clipPath: "inset(6% 6% round 16px)" }, true);
     reveal(".trust .portrait,iframe", { clipPath: "inset(0 0 100% 0)" }, true);
-    reveal(".rail button,.serviceLayout,.catalog", {
+    reveal(".rail button,.catalog", {
       clipPath: "inset(0 100% 0 0)",
     });
     reveal(".comparePhoto", { clipPath: "circle(18% at 50% 50%)" }, true);
