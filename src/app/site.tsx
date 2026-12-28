@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import {
   motion,
@@ -145,11 +145,11 @@ function Chat({ name }: { name: string }) {
 export function Services() {
   const [index, set] = useState(0);
   const [name, description, benefit, before, after] = services[index];
-  const icons = [Camera, Monitor, Fingerprint, DoorOpen, House, BellRing, Network, Settings];
-  const Icon = icons[index];
+  const icons = [Camera, BellRing, DoorOpen, Fingerprint, Settings, House];
+  const Icon = icons[index] ?? Camera;
   useEffect(() => {
     function sync() {
-      const match = location.hash.match(/^#service-([0-7])$/);
+      const match = location.hash.match(/^#service-([0-5])$/);
       if (match) set(+match[1]);
     }
     sync();

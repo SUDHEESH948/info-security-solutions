@@ -120,7 +120,8 @@ export default function Home() {
           <p className="tag">Why choose us</p>
           <div className="split">
             <div>
-              <h2>Technology You Can Trust.</h2>
+              <h2>The Best Security from Market Leaders.</h2>
+              <p>Don’t be fooled by misleading offers!</p>
               <div className="portrait">
                 <Photo id="inspect" alt="Site inspection illustration" />
               </div>
@@ -183,13 +184,17 @@ export default function Home() {
             <div>
               <h2>Let’s talk about your space.</h2>
               <address>
-                <a href={c.phone}>
-                  <Phone />
-                  Office {c.office}
-                </a>
                 <a href={c.chat}>
                   <WhatsAppIcon />
-                  WhatsApp {c.whatsapp}
+                  {c.whatsapp}
+                </a>
+                <a href={"tel:" + c.sales.replaceAll(" ", "")}>
+                  <Phone />
+                  {c.sales}
+                </a>
+                <a href={c.phone}>
+                  <Phone />
+                  {c.office}
                 </a>
                 <a href={"mailto:" + c.email}>
                   <Mail />
@@ -245,11 +250,9 @@ export default function Home() {
           ))}
         </div>
         <div>
+          <a href={"tel:" + c.whatsapp.replaceAll(" ", "")}>{c.whatsapp}</a>
+          <a href={"tel:" + c.sales.replaceAll(" ", "")}>{c.sales}</a>
           <a href={c.phone}>{c.office}</a>
-          <a href={"tel:" + c.sales.replaceAll(" ", "")}>Sales {c.sales}</a>
-          <a href={"tel:" + c.support.replaceAll(" ", "")}>
-            Support {c.support}
-          </a>
           <a href={"mailto:" + c.email}>{c.email}</a>
           <a href={c.instagram}>Instagram</a>
           <a href={c.map}>Google Maps</a>
