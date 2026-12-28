@@ -1462,23 +1462,35 @@ header nav a:hover { color: #e77500; }
   .services-detail { padding: 25px; }
 }
 
-/* Fixed mounting arm and a slowly panning camera head. */
-.hero-camera-entry { right: -8%; }
+/* Fixed mounting arm and a slowly panning PTZ dome head around its vertical neck. */
+.hero-camera-entry {
+  width: min(29vw, 430px);
+  aspect-ratio: 550 / 780;
+  right: 0;
+  top: 13%;
+}
 .camera-mount { position: absolute; inset: 0; }
-.camera-mount img { object-fit: contain; clip-path: inset(0 0 70% 0); filter: drop-shadow(0 12px 16px #28577430); }
-.hero-camera > img { clip-path: inset(30% 0 0 0); }
-.hero-camera { transform-origin: 42% 30%; }
+.camera-mount img {
+  object-fit: contain;
+  clip-path: inset(0 0 81.5% 0);
+  filter: drop-shadow(0 12px 16px #28577430);
+}
+.hero-camera > img { clip-path: inset(18.5% 0 0 0); }
+.hero-camera { transform-origin: 36.5% 18.3%; }
+.lens-glint { left: 24%; top: 67%; width: 27%; height: 19%; transform: none; }
+.lens-vision { left: 27%; top: 69%; width: 21%; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-camera { animation: camera-monitor 6s ease-in-out infinite alternate; }
-  .lens-vision { transform-origin: 90% 50%; animation: vision-sweep 12s ease-in-out infinite alternate; }
+  .lens-vision { transform-origin: center center; animation: vision-sweep 6s ease-in-out infinite alternate; }
   .lens-vision img { animation: none; opacity: .86; }
 }
 @keyframes camera-monitor {
-  from { transform: perspective(800px) rotateY(-18deg) rotate(-4deg); }
-  to { transform: perspective(800px) rotateY(18deg) rotate(4deg); }
+  from { transform: perspective(900px) rotateY(-16deg); }
+  to { transform: perspective(900px) rotateY(16deg); }
 }
 @keyframes vision-sweep {
-  from { opacity: .35; transform: translateX(-24%) scale(.45); }
-  to { opacity: 1; transform: translateX(48%) scale(1.15); }
+  from { opacity: .45; transform: translateX(-8%) scale(.88); }
+  to { opacity: .95; transform: translateX(8%) scale(1.06); }
 }
-@media (max-width: 760px) { .hero-camera-entry { right: -12%; } }
+@media (max-width: 1020px) { .hero-camera-entry { width: min(35vw, 340px); top: 18%; right: 0; } }
+@media (max-width: 760px) { .hero-camera-entry { width: min(46vw, 230px); top: 96px; right: 0; } }
